@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>キズナ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <noscript>
+        <div class="error-message">
+            <h2>JavaScriptが無効になっています</h2>
+            <p>このアプリケーションを使用するには、JavaScriptを有効にしてください。</p>
+        </div>
+    </noscript>
+    
+    <!-- Onboarding Container -->
+    <div id="onboarding-container" class="container">
+        <div class="onboarding-wizard">
+            <div class="wizard-header" id="wizard-header">
+                <h1 id="wizard-title">キズナ</h1>
+                <div class="progress-bar" id="progress-bar-container">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="step-indicator" id="step-indicator">ステップ <span id="current-step">1</span> / 4</p>
+            </div>
+
+            <!-- Step 0: Welcome/Privacy/Age Verification -->
+            <div class="wizard-step active" id="step-0">
+                <div class="splash-content">
+                    <div class="splash-logo">
+                        <h1>キズナ</h1>
+                        <div class="splash-tagline">新しい出会いを見つけよう</div>
+                    </div>
+                    
+                    <div class="splash-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">💝</div>
+                            <div class="feature-text">
+                                <h3>理想のマッチング</h3>
+                                <p>あなたにぴったりの相手を見つけましょう</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🌟</div>
+                            <div class="feature-text">
+                                <h3>簡単セットアップ</h3>
+                                <p>数分でプロフィールを作成できます</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔒</div>
+                            <div class="feature-text">
+                                <h3>プライバシー保護</h3>
+                                <p>入力されるテキスト情報や写真を含むすべてのデータは、このセッション中あなたのデバイスにのみ保存されます。タブを閉じると、すべてのデータが消去されます。</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="age-verification-splash">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="age-verification-splash" required>
+                            <label for="age-verification-splash">私は18歳以上です *</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="wizard-buttons">
+                    <button type="button" class="btn-next splash-start-btn" id="next-0" disabled>プロフィール作成を開始</button>
+                </div>
+            </div>
+
+            <!-- Step 1: Core Info -->
+            <div class="wizard-step" id="step-1">
+                <h2>基本情報</h2>
+                <!-- Form fields will be dynamically generated -->
+                <div class="wizard-buttons">
+                    <button type="button" class="btn-back" id="back-1">戻る</button>
+                    <button type="button" class="btn-next" id="next-1" disabled>次へ</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Personality -->
+            <div class="wizard-step" id="step-2">
+                <h2>パーソナリティ</h2>
+                <!-- Form fields will be dynamically generated -->
+                <div class="wizard-buttons">
+                    <button type="button" class="btn-back" id="back-2">戻る</button>
+                    <button type="button" class="btn-next" id="next-2" disabled>次へ</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Lifestyle -->
+            <div class="wizard-step" id="step-3">
+                <h2>ライフスタイル</h2>
+                <!-- Form fields will be dynamically generated -->
+                <div class="wizard-buttons">
+                    <button type="button" class="btn-back" id="back-3">戻る</button>
+                    <button type="button" class="btn-next" id="next-3" disabled>次へ</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Finalize -->
+            <div class="wizard-step" id="step-4">
+                <h2>最終設定</h2>
+                <!-- Form fields will be dynamically generated -->
+                <div class="wizard-buttons">
+                    <button type="button" class="btn-back" id="back-4">戻る</button>
+                    <button type="button" class="btn-finish" id="finish" disabled>完了</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main App Container -->
+    <div id="main-app-container" class="container" style="display: none;">
+        <div class="main-app">
+            <!-- App Header -->
+            <div class="app-header">
+                <div class="header-content">
+                    <h1 class="app-title">キズナ</h1>
+                </div>
+            </div>
+
+            <!-- Discover Section -->
+            <div class="app-section active" id="discover-section">
+                <div class="card-stack" id="card-stack">
+                    <!-- Profile cards will be dynamically generated -->
+                </div>
+                <div class="empty-stack" id="empty-stack" style="display: none;">
+                    <h3>新しいプロフィールは以上です。</h3>
+                    <p>後でもう一度お試しください。</p>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn pass-btn" id="pass-btn">
+                        <span>✕</span>
+                    </button>
+                    <button class="action-btn like-btn" id="like-btn">
+                        <span>♡</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div class="app-section" id="chat-section">
+                <div class="chat-layout">
+                    <div class="matches-list" id="matches-list">
+                        <h3>マッチ</h3>
+                        <div class="matches-container" id="matches-container">
+                            <!-- Matches will be populated here -->
+                        </div>
+                    </div>
+                    <div class="chat-window" id="chat-window">
+                        <div class="chat-header" id="chat-header">
+                            <p>マッチを選択してチャットを開始</p>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Messages will be populated here -->
+                        </div>
+                        <div class="chat-input-container" id="chat-input-container" style="display: none;">
+                            <input type="text" id="chat-input" placeholder="メッセージを入力...">
+                            <button id="send-btn">送信</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="app-section" id="profile-section">
+                <div class="profile-content">
+                    <div class="profile-header">
+                        <div class="profile-photo" id="profile-photo">
+                            <!-- Profile picture will be displayed here -->
+                        </div>
+                        <div class="profile-basic-info">
+                            <h2 class="profile-name" id="profile-name"></h2>
+                            <p class="profile-age-job" id="profile-age-job"></p>
+                        </div>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="profile-section-item">
+                            <h3>基本情報</h3>
+                            <div class="profile-info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">身長</span>
+                                    <span class="info-value" id="profile-height"></span>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <span class="info-label">目的</span>
+                                    <span class="info-value" id="profile-searching-for"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">飲酒</span>
+                                    <span class="info-value" id="profile-drinking"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">喫煙</span>
+                                    <span class="info-value" id="profile-smoking"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">子供の希望</span>
+                                    <span class="info-value" id="profile-want-kids"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">探している相手</span>
+                                    <span class="info-value" id="profile-matching-preferences"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-section-item">
+                            <h3>自己紹介</h3>
+                            <p class="profile-bio" id="profile-bio"></p>
+                        </div>
+
+                        <div class="profile-section-item">
+                            <h3>趣味</h3>
+                            <div class="profile-interests" id="profile-interests">
+                                <!-- Interests will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs">
+                <button class="nav-tab" id="profile-tab">
+                    <span class="tab-text">プロフィール</span>
+                </button>
+                <button class="nav-tab active" id="discover-tab">
+                    <span class="tab-text">発見</span>
+                </button>
+                <button class="nav-tab" id="chat-tab">
+                    <span class="tab-text">チャット</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Match Modal -->
+        <div class="match-modal" id="match-modal">
+            <div class="match-content">
+                <h2>マッチしました！</h2>
+                <div class="match-photos">
+                    <div class="match-photo user-photo" id="user-match-photo"></div>
+                    <div class="match-photo profile-photo" id="profile-match-photo"></div>
+                </div>
+                <button class="continue-btn" id="continue-matching">マッチングを続ける</button>
+                <button class="chat-now-btn" id="start-chat">チャットする</button>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast-notification" id="toast-notification">
+            <span id="toast-message"></span>
+        </div>
+    </div>
+    
+    <script type="module" src="js/core/app.js"></script>
+</body>
+</html>
